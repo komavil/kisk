@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr" data-appli="kisk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <!-- langue et thème du navigateur (localStorage kisk.lang / kisk.theme), posés avant le premier rendu -->
+  <script src="/socle/prefs.js"></script>
+  <title>kisk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/socle/socle.css">
+  <!-- ksocle 0.5.0 : menu d'aide du logo (aide.css) et assistant de configuration (setup.css) -->
+  <link rel="stylesheet" href="/socle/aide.css">
+  <link rel="stylesheet" href="/socle/setup.css">
+  <style id="page-size">@page { size: 62mm 29mm; margin: 0; }</style>
+</head>
+<body class="mode-plein">
+<!-- Sprite d'icônes kisk (dessin maison, trait 1,5). Aucune ressource externe. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3.5 15a8.5 8.5 0 0 1 17 0"/><path d="m12 15 4.2-4.2"/><circle cx="12" cy="15" r="1.4"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="17" height="19" rx="2"/><circle cx="12" cy="10" r="4.5"/><circle cx="12" cy="10" r=".9"/><path d="m12.8 10.8 3.6 5.4"/><path d="M6.5 18.5h2"/></symbol>
+  <symbol id="i-ssd" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h7M6 12.5h4.5"/><rect x="14.5" y="11" width="4" height="4.5" rx=".6"/><path d="M6 16h1.5"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><rect x="6.5" y="9" width="11" height="13" rx="2"/><path d="M8.5 9V2.5h7V9"/><path d="M10.5 5h.01M13.5 5h.01"/><path d="M10 13.5h4"/></symbol>
+  <symbol id="i-sd" viewBox="0 0 24 24"><path d="M8 2.5h7.5l4 4v13a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2z"/><path d="M9 6v3.5M12 6v3.5M15 6v3.5"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-nas" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2"/><path d="M7.5 6.5v8M12 6.5v8M16.5 6.5v8M3.5 17.5h17M7 19.3h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M2.5 5.2A1.2 1.2 0 0 1 3.7 4h5.1L11 6.6h9.3a1.2 1.2 0 0 1 1.2 1.2V14a1.2 1.2 0 0 1-1.2 1.2H3.7A1.2 1.2 0 0 1 2.5 14z"/><path d="M12 15.2V20M5 20.5h14"/><circle cx="12" cy="20.5" r="1.3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/></symbol>
+  <symbol id="i-disks" viewBox="0 0 24 24"><rect x="2.5" y="4" width="13" height="16" rx="1.6"/><circle cx="9" cy="10" r="3"/><path d="M5.5 16.5h2"/><path d="M18 6.5h1.8a1.7 1.7 0 0 1 1.7 1.7V19a1.7 1.7 0 0 1-1.7 1.7H12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></symbol>
+  <symbol id="i-label" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h6.5M6 13.5h4"/><path d="M15 9.5h3v5h-3z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6.5 9V3h11v6"/><rect x="2.5" y="9" width="19" height="8.5" rx="1.5"/><path d="M6.5 14.5h11V21h-11z"/><path d="M17.5 12h.01"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7.5V4a1 1 0 0 1 1-1h3.5M16.5 3H20a1 1 0 0 1 1 1v3.5M21 16.5V20a1 1 0 0 1-1 1h-3.5M7.5 21H4a1 1 0 0 1-1-1v-3.5"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 6a1.2 1.2 0 0 1 1.2-1.2h5.1l2.2 2.6h9.3A1.2 1.2 0 0 1 21.5 8.6V18a1.2 1.2 0 0 1-1.2 1.2H3.7A1.2 1.2 0 0 1 2.5 18z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6.2A1.2 1.2 0 0 0 5 3.7v16.6a1.2 1.2 0 0 0 1.2 1.2h11.6a1.2 1.2 0 0 0 1.2-1.2V7.5z"/><path d="M14 2.5v5h5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="m21.5 16-5-5-9.5 8.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="1.5"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2v12.5"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2.5H6.2A1.2 1.2 0 0 0 5 3.7v16.6a1.2 1.2 0 0 0 1.2 1.2h11.6a1.2 1.2 0 0 0 1.2-1.2V7.5z"/><path d="M14 2.5v5h5M8.5 12.5h7M8.5 16.5h5"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="5" rx="1"/><path d="M4 8v11.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/></symbol>
+  <symbol id="i-exe" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="M2.5 8h19M7 12l3 2.5L7 17M12.5 17h4.5"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5V20"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M16 8V4.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12.5M7 10.5l5 5 5-5M4 20.5h16"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8.5 6V3.5h7V6M5.5 6l1 15h11l1-15M10 10.5v6M14 10.5v6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M7.5 3v5h8M7 21v-7h10v7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.9-6.4L20.5 8"/><path d="M20.5 3v5h-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16.5v-5M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.3-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-host" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2.5 12.5V2.5h10l8.1 8.1a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="m6 9 3 3-3 3M12 15h5.5"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.5 4.5v7H3zM12.5 4.2 21 3v8.5h-8.5zM3 13h7.5v7L3 18.9zM12.5 13H21v8l-8.5-1.2z"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="m8 15 4 4 4-4M8 9l4-4 4 4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9.5 5-9.5 5-9.5-5z"/><path d="m2.5 13 9.5 5 9.5-5"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5v10z"/><path d="M14 2.6a8.5 8.5 0 0 1 7.4 7.4H14z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3.5 2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11M5.5 9v11.5h13V9"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx=".5"/><rect x="14" y="3" width="7" height="7" rx=".5"/><rect x="3" y="14" width="7" height="7" rx=".5"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17 20.5h3.5V17"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3.3 8.2 8.7 4.8 8.7-4.8M12 13v8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-directory" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M8 3.5v17M11.5 8h5M11.5 12h5M11.5 16h3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H8"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 16l-4-4 4-4M6 12h10"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.8 18.3A1.5 1.5 0 0 0 6.1 20.5h11.8a1.5 1.5 0 0 0 1.3-2.2L14 9.5v-6"/><path d="M7.5 14.5h9"/></symbol>
+  <symbol id="i-ports" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="7" height="6" rx="1"/><rect x="14.5" y="3.5" width="7" height="6" rx="1"/><rect x="8.5" y="14.5" width="7" height="6" rx="1"/><path d="M6 9.5V12h12V9.5M12 12v2.5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-1.5-1.3-1.7-1.3-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></symbol>
+</svg>
+
+<div class="shell" id="shell">
+  <header class="topbar">
+    <button class="tb-btn nav-toggle" id="nav-toggle" type="button" title="Menu" aria-label="Menu" data-i18n-attr="title aria-label"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#/" title="kisk — tableau de bord" data-i18n-attr="title">
+      <img src="/logo.svg" alt="" width="30" height="30">
+      <span class="word">k<b>isk</b></span>
+    </a>
+    <span class="host-chip"><svg class="ico"><use href="#i-disks"/></svg><span data-i18n>Disques, cartes SD et NAS</span></span>
+    <form class="tb-search" id="tb-search" role="search" autocomplete="off">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input type="search" id="tb-q" placeholder="Rechercher un fichier partout…" aria-label="Rechercher un fichier" data-i18n-attr="placeholder aria-label">
+    </form>
+    <div class="topbar-spacer"></div>
+    <a class="tb-btn" href="#/etiquettes" id="tb-labels" title="Imprimer les étiquettes sélectionnées" data-i18n-attr="title"><svg class="ico"><use href="#i-printer"/></svg><span class="tb-lbl" data-i18n>Étiquettes</span><span class="tb-count" id="tb-sel" hidden></span></a>
+    <a class="tb-btn" href="#/scanner" title="Scanner un disque" data-i18n-attr="title"><svg class="ico"><use href="#i-scan"/></svg><span class="tb-lbl" data-i18n>Scanner</span></a>
+    <span class="tb-ver" id="tb-ver"></span>
+    <div class="tb-user-zone">
+      <button type="button" class="tb-user" id="tb-user" title="Utilisateur connecté" data-i18n-attr="title" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-user">
+        <span class="avatar" id="tb-avatar">?</span>
+        <span class="tb-ident"><span id="tb-nom">…</span><span class="tb-role" id="tb-role"></span></span>
+        <svg class="ico chevron"><use href="#i-chev-d"/></svg>
+      </button>
+      <div class="menu-user" id="menu-user" role="menu" hidden></div>
+    </div>
+  </header>
+  <div class="busy" id="busy" hidden></div>
+  <nav class="sidenav" id="sidenav" aria-label="Navigation principale" data-i18n-attr="aria-label">
+    <div class="nav-group">
+      <div class="nav-group-title" data-i18n>Inventaire</div>
+      <a class="nav-item" href="#/" data-nav="dash"><svg class="ico" style="--nav-c:var(--cyan)"><use href="#i-dash"/></svg><span data-i18n>Tableau de bord</span></a>
+      <a class="nav-item" href="#/disques" data-nav="disques"><svg class="ico" style="--nav-c:var(--acc)"><use href="#i-disks"/></svg><span data-i18n>Disques</span><span class="nav-count" id="nav-count"></span></a>
+      <a class="nav-item" href="#/nas" data-nav="nas"><svg class="ico" style="--nav-c:var(--cat-video)"><use href="#i-nas"/></svg><span data-i18n>NAS et partages</span><span class="nav-count" id="nav-nas-count"></span></a>
+      <a class="nav-item" href="#/recherche" data-nav="recherche"><svg class="ico" style="--nav-c:var(--cat-photo)"><use href="#i-search"/></svg><span data-i18n>Recherche de fichiers</span></a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title" data-i18n>Outils</div>
+      <a class="nav-item" href="#/etiquettes" data-nav="etiquettes" id="nav-labels"><svg class="ico" style="--nav-c:var(--folder)"><use href="#i-printer"/></svg><span data-i18n>Étiquettes</span></a>
+      <a class="nav-item" href="#/scanner" data-nav="scanner"><svg class="ico" style="--nav-c:var(--cat-audio)"><use href="#i-scan"/></svg><span data-i18n>Scanner un disque</span></a>
+    </div>
+    <div class="nav-group nav-disks">
+      <div class="nav-group-title" data-i18n>Disques répertoriés</div>
+      <div id="nav-disks"></div>
+    </div>
+    <div class="nav-group nav-disks" id="nav-nas-groupe" hidden>
+      <div class="nav-group-title" data-i18n>NAS répertoriés</div>
+      <div id="nav-nas"></div>
+    </div>
+    <!-- Administration (socle § 3.2, rempli selon le rôle par socleNavAdmin()) : en dernier -->
+    <div class="nav-group" id="nav-admin" hidden></div>
+    <button type="button" class="nav-maj" id="nav-maj" hidden><span class="pastille-maj"></span><span id="nav-maj-txt"></span></button>
+    <div class="nav-foot" id="nav-foot"></div>
+  </nav>
+  <main class="main" id="main"></main>
+</div>
+<!-- Écran plein : assistant de premier démarrage ou connexion (socle/socle.js) ; l'appli n'est montrée qu'une fois connecté -->
+<div id="plein" class="plein"><div class="loading plein-attente"><svg class="ico spin"><use href="#i-refresh"/></svg><span data-i18n>Chargement…</span></div></div>
+<div class="nav-scrim" id="nav-scrim" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+<!-- Zone d'impression des étiquettes : invisible à l'écran, seule visible à l'impression -->
+<div id="print-root" aria-hidden="true"></div>
+<!-- niimbluelib 0.50.0 (MIT, projet NiimBlue) : impression directe Niimbot par Web Bluetooth / Web Serial — voir vendor/niimbluelib-LICENSE.txt -->
+<script src="/vendor/niimbluelib-0.50.0.min.js"></script>
+<script src="/ports-data.js"></script>
+<script src="/ports-view.js"></script>
+<script src="/i18n.js"></script>
+<!-- noyau commun attendu par l'administration commune (socle/, copié de kyslog), puis l'appli -->
+<script src="/noyau.js"></script>
+<script src="/socle/i18n.js"></script>
+<!-- ksocle 0.5.0 : menu d'aide monté sur .topbar .brand (aide.js) et frise / bouton Setup (setup.js), AVANT socle.js -->
+<script src="/socle/aide.js"></script>
+<script src="/socle/setup.js"></script>
+<script src="/socle/socle.js"></script>
+<script src="/socle/voies.js"></script>
+<script src="/ksocle/appliance/immuable.js"></script>
+<script src="/jeton-scanners.js"></script>
+<script src="/app.js"></script>
+<!-- NAS et partages : écrans #/nas, ajoutés aux routes de app.js avant le démarrage (DOMContentLoaded) -->
+<script src="/nas.js"></script>
+</body>
+</html>
