@@ -61,7 +61,7 @@ def ctl(cmd: str, a: list[str]) -> int | None:
 declarer(
     nom='kisk', uid=972, depot='komavil/kisk', var_donnees='KISK_DATA', env=env, banniere=banniere,
     tables_reglages=('kisk.sqlite:reglages', 'kisk.sqlite:comptes_locaux'),          # réglages et comptes 1.x : sans eux, une réinitialisation les reprendrait
-    actions=('jeton_lire', 'jeton_renouveler'), op=op, ctl=ctl, coupure_garder=('/api/v1/ingest', '/api/ingest'),
+    actions=('jeton_lire', 'jeton_renouveler'), actions_page=('jeton_lire', 'jeton_renouveler'), op=op, ctl=ctl, coupure_garder=('/api/v1/ingest', '/api/ingest'),
     # relevé d'un partage : 24 h au plus (réglage du NAS) ; interrompu, il garde l'inventaire précédent et repart du début
     travaux={'releve': Travail("relevé d'un NAS en cours", 'NAS inventory in progress', 25 * 3600),
              'import': Travail("import d'un scanner en cours", 'scanner import in progress', 2 * 3600),
