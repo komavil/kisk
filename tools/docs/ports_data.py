@@ -33,6 +33,12 @@ DONNEES = {
         'en': 'UI and API over HTTP on 8080 in the container (8099 on the host): put a TLS reverse proxy in front. '
               'The Niimbot printer is driven by the browser (Bluetooth LE or USB).',
     },
+    'intro_appliance': {
+        'fr': "L'appliance sert l'interface et l'API en HTTPS sur 443. L'imprimante Niimbot est pilotée par le navigateur "
+              '(Bluetooth LE ou USB).',
+        'en': 'The appliance serves the UI and API over HTTPS on 443. The Niimbot printer is driven by the browser '
+              '(Bluetooth LE or USB).',
+    },
     'flows': [
         {'id': 'acces-ssh', 'src': {'fr': "Poste de l'administrateur", 'en': "Administrator's computer"}, 'dst': {'fr': 'kisk', 'en': 'kisk'},
          'port': '22', 'proto': 'TCP', 'required': False,

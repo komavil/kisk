@@ -319,9 +319,9 @@ async function viewPorts() {
   const page = h('div', { class: 'page ports-page' }, pageHead(t('Ports')), zone);
   const theme = () => (document.documentElement.getAttribute('data-theme') === 'clair' ? 'light' : 'dark');
   let courant = theme();
-  window.PortsView.render(zone, window.PORTS_DATA, lang, courant);
+  window.PortsView.render(zone, window.PORTS_DATA, lang, courant, { appliance: surAppliance() });
   const obs = new MutationObserver(() => {
-    if (theme() !== courant) { courant = theme(); window.PortsView.render(zone, window.PORTS_DATA, lang, courant); }
+    if (theme() !== courant) { courant = theme(); window.PortsView.render(zone, window.PORTS_DATA, lang, courant, { appliance: surAppliance() }); }
   });
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   return { node: page, title: t('Ports'), destroy: () => obs.disconnect() };
