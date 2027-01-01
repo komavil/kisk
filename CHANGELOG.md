@@ -14,3 +14,5 @@ First public version.
 - **HTTPS certificate**: import your own
 - **Theme**: light or dark
 - **Languages**: English, French
+- **Restores and updates** never interrupted by a requested restart
+- **Console**: short home screen, one language at a time

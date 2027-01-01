@@ -19,8 +19,8 @@ def env(adresse: str, langue: str, secret) -> dict:
     return {'KISK_URL': f'https://{adresse}' if adresse else '', 'KISK_TOKEN': secret(JETON), 'KISK_SCANNER_DIR': SCANNERS}
 
 
-def banniere(adresse: str | None) -> list[str]:
-    return ['Scanners : jeton dans Administration > Système immuable / token in Administration > Immutable system']
+def banniere(adresse: str | None) -> dict:
+    return {'fr': [['Jeton des scanners', 'page Système immuable']], 'en': [['Scanner token', 'Immutable system page']]}
 
 
 def _renouveler() -> str:

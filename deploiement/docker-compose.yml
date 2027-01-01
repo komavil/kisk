@@ -4,7 +4,7 @@
 # Image publique ghcr.io/komavil/kisk (amd64, arm64, construite par GitHub Actions à chaque release).
 # Mise à jour : docker compose pull && docker compose up -d. Construire depuis les sources : ./installer.sh --source
 # Interface : http://<hôte>:${KISK_PORT_HTTP} (mettre un reverse-proxy TLS devant pour un accès hors du réseau local).
-# Premier accès : assistant de premier démarrage, code d'enrôlement affiché par ./installer.sh ou `docker logs kisk`
+# Premier accès : assistant de premier démarrage, code de premier accès affiché par ./installer.sh ou `docker logs kisk`
 # (ou compte créé depuis le secret kisk_admin_password, voir KISK_ADMIN_PASSWORD_FILE). Secours :
 # docker exec kisk kisk-ctl reset-admin
 name: kisk

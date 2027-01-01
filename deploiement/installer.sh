@@ -3,7 +3,7 @@
 # Crée .env (depuis .env.exemple) s'il n'existe pas : KISK_URL (argument, sinon http://<IP de l'hôte>:<port>) et
 # KISK_TOKEN (jeton aléatoire des scanners). Tire l'image ghcr.io/komavil/kisk (ou la construit depuis ce
 # dépôt avec --source), démarre la stack et attend le healthcheck (docker compose up --wait), puis affiche l'URL, le
-# jeton des scanners et, au premier démarrage, le code d'enrôlement de l'assistant. Relancé plus tard, il met à jour.
+# jeton des scanners et, au premier démarrage, le code de premier accès de l'assistant. Relancé plus tard, il met à jour.
 set -euo pipefail
 cd "$(dirname "$0")"
 FICHIERS=(-f docker-compose.yml)
@@ -34,7 +34,7 @@ echo "Interface : ${KISK_URL}"
 echo "Jeton des scanners (KISK_TOKEN, dans .env) : ${KISK_TOKEN}"
 code="$(docker exec kisk cat /data/secrets/enroll-code 2>/dev/null || true)"
 if [ -n "$code" ]; then
-  echo "Premier démarrage — code d'enrôlement : ${code}"
+  echo "Premier démarrage — code de premier accès : ${code}"
   echo "(à saisir dans l'assistant de la page d'accueil : compte administrateur local, TOTP facultatif, accès centralisé)"
   echo "Code perdu : docker exec kisk kisk-ctl enroll-code"
 fi

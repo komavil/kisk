@@ -181,7 +181,7 @@ Catégories : `photo`, `video`, `audio`, `document`, `archive`, `code`, `image-d
 | Méthode | Route | Rôle |
 |---|---|---|
 | GET | `/api/v1/setup/status` | public : étape courante, compte par défaut (`KISK_ADMIN_USER`, défaut `kisk-admin`) |
-| POST | `/api/v1/setup/start` | `{code}` : code d'enrôlement `XXXX-XXXX-XXXX-XXXX` (journaux du conteneur, fichier `secrets/enroll-code`) -> session d'assistant |
+| POST | `/api/v1/setup/start` | `{code}` : code de premier accès `XXXX-XXXX-XXXX-XXXX` (journaux du conteneur, fichier `secrets/enroll-code`) -> session d'assistant |
 | POST | `/api/v1/setup/account` | `{session, username, password, confirmation, totp: bool}` (mot de passe ≥ 12) -> `{qr_svg, totp_secret, otpauth}` si TOTP coché |
 | POST | `/api/v1/setup/totp` | `{session, code}` : active le TOTP |
 | PUT | `/api/v1/setup/access`, POST `/api/v1/setup/access/test` | Keycloak / AD facultatifs (mêmes champs que `/api/v1/access/*`) |
@@ -254,9 +254,9 @@ Journal d'audit : `appbackup.settings`, `appbackup.run`, `appbackup.create`, `ap
 `appbackup.restored`. Problèmes d'alerte : `appbackup.echec`, `appbackup.retard` (aucune réussite depuis 26 h).
 
 ## Console du conteneur
-`docker exec kisk kisk-ctl enroll-code [--new]` (affiche / régénère le code d'enrôlement),
+`docker exec kisk kisk-ctl enroll-code [--new]` (affiche / régénère le code de premier accès),
 `kisk-ctl reset-admin` (secours : supprime les comptes locaux administrateurs, invalide les sessions et affiche un
-nouveau code d'enrôlement ; l'assistant revient), `kisk-ctl version`.
+nouveau code de premier accès ; l'assistant revient), `kisk-ctl version`.
 
 ## Étiquettes
 Rendu côté SPA (route `#/etiquettes?ids=1,2,3`), aucun PDF serveur : impression navigateur (`@page`) pour Brother/Dymo/Avery,

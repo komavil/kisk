@@ -2,7 +2,7 @@
 """kisk — API FastAPI + SPA : inventaire des disques USB / cartes SD et de leur contenu, étiquettes imprimables.
 
 Administration commune (package `socle`, copié de kyslog 1.5 ; mode d'emploi docs/socle.md de kyslog) : premier
-démarrage (code d'enrôlement, compte administrateur, TOTP facultatif, accès centralisé), Accès & sécurité (Keycloak,
+démarrage (code de premier accès, compte administrateur, TOTP facultatif, accès centralisé), Accès & sécurité (Keycloak,
 Active Directory, comptes locaux, jetons d'API, passerelle SSO), Système, Mises à jour, Configuration, Alertes,
 Journal d'audit, Ports, À propos. Tables du socle dans <données>/socle.sqlite (à part de kisk.sqlite : un import de
 scanner tient une longue transaction d'écriture), comptes et réglages d'accès 1.x repris au premier démarrage.

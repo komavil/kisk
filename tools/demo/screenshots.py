@@ -10,7 +10,7 @@
    (needs playwright + chromium; PLAYWRIGHT_CHROMIUM=<path> to use an already installed browser)
 
 For each language/theme pair the tool resets the administrator account (`python -m app.ctl reset-admin`, same data
-folder), runs the first-start wizard (enrolment code, administrator account with TOTP, central access, done), sets
+folder), runs the first-start wizard (first access code, administrator account with TOTP, central access, done), sets
 demo names, locations and tags on the four disks, visits every page, then signs out and signs in again (password,
 then TOTP code).
 README images (docs/screenshots/<screen>-<en|fr>-<light|dark>.png): dashboard, disks, content, nas, nas-detail,
