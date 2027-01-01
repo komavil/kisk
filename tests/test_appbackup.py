@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import importlib
 import json
+import os
 import sqlite3
 
 from fastapi.testclient import TestClient
@@ -49,6 +50,7 @@ def test_aller_retour(tmp_path, monkeypatch):
         r = c.put("/api/v1/appbackup", json={"phrase": PHRASE, "phrase_confirmation": PHRASE, "hote": "kisk-test",
                                             "destination": {"type": "local", "chemin": str(nas)}})
         assert r.status_code == 200, r.text
+        main.socle.stock.poser("essai_volume", os.urandom(2 << 20).hex())        # fichier de plus de 1 Mio
         avant = etat(d)
         r = c.post("/api/v1/appbackup/run", json={}).json()
         assert r["ok"] is True, r
@@ -57,7 +59,11 @@ def test_aller_retour(tmp_path, monkeypatch):
         c.post("/api/v1/ingest", content=gzip.compress(json.dumps(rapport(serial="ZZZ999")).encode()), headers=H)
         c.delete(f"/api/v1/disks/{j['disk_id']}")
         assert etat(d) != avant
-        f = c.post("/api/v1/appbackup/restore/fetch", json={"nom": r["nom"]}).json()
+        contenu = (nas / r["nom"]).read_bytes()
+        assert len(contenu) > 2 << 20
+        f = c.post("/api/v1/appbackup/restore/upload", content=contenu)            # envoyé par le navigateur
+        assert f.status_code == 200, f.text
+        f = f.json()
         a = c.post("/api/v1/appbackup/restore/preview", json={"id": f["id"], "passphrase": PHRASE}).json()
         assert {x[0]: x[2] for x in a["resume"]["sauvegarde"]}["Disques et cartes"] == 1
         assert c.post("/api/v1/appbackup/restore/apply", json={"id": f["id"]}).json()["redemarrage"] is True

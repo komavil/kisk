@@ -97,3 +97,17 @@ def test_un_import_a_la_fois(client, monkeypatch):  # noqa: F811
     finally:
         client.main.IMPORT_EN_COURS.release()
     assert client.post("/api/v1/ingest", json=rapport(), headers=H).status_code == 200
+
+
+@pytest.mark.parametrize("route", ["/api/v1/ingest", "/api/ingest"])
+@pytest.mark.parametrize("annonce", [True, False], ids=["taille annoncee", "par morceaux"])
+def test_rapport_de_plus_d_un_mio_accepte(client, route, annonce):  # noqa: F811
+    """Les scanners envoient des rapports bien plus gros que la limite des requêtes ordinaires (1 Mio)."""
+    brut = json.dumps(rapport()).encode() + b" " * (2 * MIO)
+    r = client.post(route, content=brut if annonce else iter([brut[:MIO], brut[MIO:]]), headers=H)
+    assert r.status_code == 200 and r.json()["files"] > 0, r.text
+
+
+def test_requete_ordinaire_trop_grande_refusee(client):  # noqa: F811
+    r = client.post("/api/v1/auth/login", content=b" " * (MIO + 1), headers={"X-Requested-With": "kisk"})
+    assert r.status_code == 413 and r.json()["key"] == "corps.trop_grand"

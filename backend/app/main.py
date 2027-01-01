@@ -201,6 +201,8 @@ def _decrire(racine: Path) -> list:
 # jetons, audit ; secrets/)
 socle.sauvegarde.decrire = _decrire
 # publiques : santé, téléchargement des scanners, import (jeton Bearer KISK_TOKEN vérifié par la route)
+# rapport d'un scanner : lu en flux et borné par la route (KISK_IMPORT_MAX_CORPS_MIO)
+socle.envois |= dict.fromkeys(("/api/v1/ingest", "/api/ingest"))
 socle.publiques |= {"/api/v1/health", "/api/health", "/api/v1/ingest", "/api/ingest"} | \
     {f"{p}/scanner/{n}" for p in ("/api/v1", "/api") for n in SCANNERS}
 # modifier la fiche d'un disque (nom, lieu, notes, étiquettes, couleur, type) : opérateur ; supprimer : admin (défaut)
