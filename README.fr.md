@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **Retrouvez un fichier sur vos disques USB, cartes SD et NAS**, même débranchés.
 Version 0.0.1-alpha. *[English](README.md)*
 
