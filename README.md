@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **Find a file on your USB drives, SD cards and NAS**, even unplugged.
 Version 0.0.1-alpha. *[Français](README.fr.md)*
 
